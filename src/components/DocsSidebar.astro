@@ -9,7 +9,7 @@ const isDocsPage = id !== '' && id !== '404';
 <Default><slot /></Default>
 {isDocsPage && (
   <p class="sdk-version" data-sdk-version data-pagefind-ignore>
-    Covers Pubky SDK {pinned_homeserver_release}
+    Covers <a href={`https://github.com/pubky/pubky-homeserver/releases/tag/${pinned_homeserver_release}`}>Pubky SDK {pinned_homeserver_release}</a>
   </p>
 )}
 
@@ -22,5 +22,18 @@ const isDocsPage = id !== '' && id !== '404';
     color: var(--base-secondary-foreground);
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-lh);
+  }
+
+  .sdk-version a {
+    display: inline-block;
+    margin-block: calc(-1 * var(--spacing-3));
+    padding-block: var(--spacing-3);
+    color: inherit;
+    text-decoration: underline;
+    transition: color var(--landing-motion) ease;
+  }
+
+  .sdk-version a:hover {
+    color: var(--base-foreground);
   }
 </style>

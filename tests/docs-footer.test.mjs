@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { isShallow } from '../scripts/add-sitemap-lastmod.mjs';
 import { pinned_homeserver_release } from '../src/config/releases.mjs';
 
-test('every docs page shows the shared SDK version in its menu and its own update date in the footer', () => {
+test('every docs page links to the shared SDK release in its menu and shows its own update date in the footer', () => {
 	const xml = readFileSync('dist/sitemap-0.xml', 'utf-8');
 	const base = (process.env.BASE_PATH || '/').replace(/^\/+|\/+$/g, '');
 	const shallow = isShallow();
@@ -18,7 +18,10 @@ test('every docs page shows the shared SDK version in its menu and its own updat
 		const metadata = html.match(/<div\b[^>]*data-docs-metadata[^>]*>([\s\S]*?)<\/div>/)?.[1];
 		assert.ok(metadata, `missing docs footer on ${pathname}`);
 		const sdk = html.match(/<(?:div|p)\b[^>]*data-sdk-version[^>]*>([\s\S]*?)<\/(?:div|p)>/)?.[1];
-		assert.ok(sdk?.includes(`Covers Pubky SDK ${pinned_homeserver_release}`), `missing menu SDK version on ${pathname}`);
+		const releaseLink = sdk?.match(/^\s*Covers\s+<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*([^<]+?)\s*<\/a>\s*$/);
+		assert.ok(releaseLink, `missing menu SDK release link on ${pathname}`);
+		assert.equal(releaseLink[1], `https://github.com/pubky/pubky-homeserver/releases/tag/${pinned_homeserver_release}`, `incorrect SDK release URL on ${pathname}`);
+		assert.equal(releaseLink[2], `Pubky SDK ${pinned_homeserver_release}`, `incorrect SDK release label on ${pathname}`);
 		assert.equal([...html.matchAll(/data-sdk-version/g)].length, 1, `duplicate SDK version on ${pathname}`);
 		assert.ok(!metadata.includes('SDK'), `SDK version remains in page footer on ${pathname}`);
 		assert.ok(metadata.includes('Last updated:'), pathname);
