@@ -45,7 +45,7 @@ All under [github.com/pubky](https://github.com/pubky):
 - [homeserver-dashboard](https://github.com/pubky/homeserver-dashboard) — Admin dashboard for Pubky homeservers
 - [pubky-backup](https://github.com/pubky/pubky-backup) — Desktop app for local backups of Homeserver files
 - [pubky-nexus](https://github.com/pubky/pubky-nexus) — Aggregator and indexer for pubky.app
-- [pubky-app-templates](https://github.com/pubky/pubky-app-templates) — Starter templates for building Pubky apps ([demos](https://pubky.github.io/pubky-app-templates/))
+- [pubky-app-templates](https://github.com/pubky/pubky-app-templates) — Starter templates for building Pubky apps ([demos](https://templates.pubky.org/))
 - [pubky-core-ffi](https://github.com/pubky/pubky-core-ffi) — Pubky Mobile SDK
 - [pkdns](https://github.com/pubky/pkdns) — DNS server resolving pkarr self-sovereign domains
 - [pkdns-resolver-extension](https://github.com/pubky/pkdns-resolver-extension) — Browser extension for PKDNS resolution
