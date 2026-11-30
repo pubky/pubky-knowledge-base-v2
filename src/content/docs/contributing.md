@@ -7,13 +7,17 @@ The most valuable contribution to Pubky is an app people can use. Every new app 
 
 ## Build an app
 
-Start with the [Developer Guide](/developer-guide/). It walks you through running a local Homeserver, installing the SDK, and building a first app that signs a user in and reads and writes their data. It ends with the [app templates](https://pubky.github.io/pubky-app-templates/), a working project to grow from.
+Start with the [Developer Guide](/developer-guide/). It walks you through running a local Homeserver, installing the SDK, and building a first app that signs a user in and reads and writes their data. The guide also links to [app templates](https://templates.pubky.org/) you can build on.
 
 Share what you build on [pubky.app](https://pubky.app/) and tag the post with [`pubky-apps`](https://pubky.app/search?tags=pubky-apps), so other builders can find it. Apps ready for others to use can be listed under [Community Projects](/resources/#community-projects).
+
+<span id="community"></span>
 
 ## Get help
 
 For help or feedback, post on [pubky.app](https://pubky.app/) with the tag [`pubky-support`](https://pubky.app/search?tags=pubky-support) or [`pubky-feedback`](https://pubky.app/search?tags=pubky-feedback). The team and community members watch those tags. You can also ask in [Telegram](https://t.me/pubkychat).
+
+<span id="code-and-bug-reports"></span>
 
 ## Report bugs and request features
 
